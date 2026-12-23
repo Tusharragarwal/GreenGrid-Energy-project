@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenGrid Energy | Solar Operations Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">☀</div>
+
+            <div>
+                <h2>GreenGrid</h2>
+                <span>ENERGY OPERATIONS</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#facilities" class="nav-item">
+                <span>◈</span> Solar Facilities
+            </a>
+
+            <a href="#analytics" class="nav-item">
+                <span>▥</span> Energy Analytics
+            </a>
+
+            <a href="#system" class="nav-item">
+                <span>◉</span> System Health
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-online">
+                <span class="online-dot"></span>
+                Dashboard Preview
+            </div>
+
+            <p>GreenGrid Energy Pvt. Ltd.</p>
+            <small>© 2026 GreenGrid Energy</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="overview">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Operations <span>/</span> Dashboard
+            </div>
+
+            <div class="header-right">
+
+                <div class="environment-badge">
+                    ● DEMO ENVIRONMENT
+                </div>
+
+                <div class="avatar">GG</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <div class="eyebrow">
+                    SOLAR OPERATIONS CENTER
+                </div>
+
+                <h1>Energy Overview <span>☀</span></h1>
+
+                <p>
+                    Monitor solar farm performance, power generation
+                    and operational status across all facilities.
+                </p>
+
+            </div>
+
+            <div class="date-box">
+
+                <span>LAST REFRESHED</span>
+
+                <strong id="lastUpdated">
+                    Loading...
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-banner">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    ☀ RENEWABLE ENERGY INTELLIGENCE
+                </div>
+
+                <h2>Powering a greener tomorrow.</h2>
+
+                <p>
+                    Centralized visibility into solar energy production,
+                    facility performance and operational reliability.
+                </p>
+
+                <a href="#facilities" class="hero-button">
+                    Explore Facilities →
+                </a>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="sun-circle">☀</div>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD SUMMARY -->
+
+        <section class="stats-grid">
+
+            <!-- TOTAL FACILITIES -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Solar Facilities</span>
+                    <div class="stat-icon green">▦</div>
+                </div>
+
+                <h2 id="totalFacilities">0</h2>
+
+                <div class="stat-bottom">
+                    <span class="stat-neutral">
+                        Across India
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL GENERATION -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Power Generation</span>
+                    <div class="stat-icon yellow">⚡</div>
+                </div>
+
+                <h2>
+                    <span id="totalGeneration">0</span>
+                    <small>kW</small>
+                </h2>
+
+                <div class="stat-bottom">
+                    <span class="stat-positive" id="targetPercentage">
+                        Calculating...
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- OPERATIONAL -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Operational Facilities</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+
+                <h2 id="operationalFacilities">0</h2>
+
+                <div class="stat-bottom">
+                    <span class="stat-positive">
+                        Running normally
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- OFFLINE -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Offline Facilities</span>
+                    <div class="stat-icon red">!</div>
+                </div>
+
+                <h2 id="offlineFacilities">0</h2>
+
+                <div class="stat-bottom">
+                    <span class="stat-negative">
+                        Requires attention
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOLAR FACILITIES -->
+
+        <section class="section" id="facilities">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Solar Facility Monitoring</h2>
+                    <p>
+                        Current generation and operational status
+                    </p>
+                </div>
+
+                <span class="section-badge">
+                    3 FACILITIES
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="facility-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search solar facility..."
+                    aria-label="Search solar facilities"
+                >
+
+                <select id="statusFilter" aria-label="Filter by facility status">
+
+                    <option value="All">
+                        All Facilities
+                    </option>
+
+                    <option value="Operational">
+                        Operational
+                    </option>
+
+                    <option value="Warning">
+                        Warning
+                    </option>
+
+                    <option value="Offline">
+                        Offline
+                    </option>
+
+                </select>
+
+                <button
+                    id="refreshButton"
+                    class="refresh-button"
+                    type="button"
+                >
+                    ↻ Refresh Data
+                </button>
+
+            </div>
+
+
+            <!-- DYNAMIC FACILITY CARDS -->
+
+            <div class="facility-grid" id="facilityContainer">
+
+                <!-- Cards generated by JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ENERGY ANALYTICS -->
+
+        <section class="section" id="analytics">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Generation Analytics</h2>
+                    <p>
+                        Power generation versus expected target
+                    </p>
+                </div>
+
+                <span class="section-badge">
+                    PERFORMANCE
+                </span>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <!-- GENERATION CHART -->
+
+                <div class="chart-card">
+
+                    <h3>Facility Generation Comparison</h3>
+
+                    <p class="chart-subtitle">
+                        Current output compared with target capacity
+                    </p>
+
+                    <div class="chart-legend">
+
+                        <span>
+                            <i class="legend-current"></i>
+                            Current Generation
+                        </span>
+
+                        <span>
+                            <i class="legend-target"></i>
+                            Target
+                        </span>
+
+                    </div>
+
+                    <div id="generationChart">
+
+                        <!-- Chart generated by JavaScript -->
+
+                    </div>
+
+                    <div class="chart-scale">
+
+                        <span>0</span>
+                        <span>100</span>
+                        <span>200</span>
+                        <span>300</span>
+                        <span>400</span>
+                        <span>500 kW</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERFORMANCE -->
+
+                <div class="performance-card">
+
+                    <h3>Overall Performance</h3>
+
+                    <p>
+                        Combined solar generation efficiency
+                    </p>
+
+                    <div class="performance-circle" id="performanceCircle">
+
+                        <div>
+
+                            <strong id="efficiencyPercentage">
+                                0%
+                            </strong>
+
+                            <span>Target Achieved</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="performance-details">
+
+                        <div>
+
+                            <span>Current Output</span>
+
+                            <strong id="currentOutput">
+                                0 kW
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Total Target</span>
+
+                            <strong id="totalTarget">
+                                0 kW
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Generation Gap</span>
+
+                            <strong
+                                class="red-text"
+                                id="generationGap"
+                            >
+                                0 kW
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM HEALTH -->
+
+        <section class="section" id="system">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>System & Application Health</h2>
+
+                    <p>
+                        Application information and operational readiness
+                    </p>
+
+                </div>
+
+                <span class="section-badge">
+                    SYSTEM INFORMATION
+                </span>
+
+            </div>
+
+
+            <div class="system-grid">
+
+                <!-- APPLICATION HEALTH -->
+
+                <div class="system-card">
+
+                    <div class="system-card-icon">◉</div>
+
+                    <div>
+
+                        <span>Application Health</span>
+
+                        <h3 id="applicationHealth">
+                            Not Connected
+                        </h3>
+
+                        <p id="healthMessage">
+                            Backend health check pending
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLICATION VERSION -->
+
+                <div class="system-card">
+
+                    <div class="system-card-icon">▣</div>
+
+                    <div>
+
+                        <span>Application Version</span>
+
+                        <h3 id="applicationVersion">
+                            v1.0.0
+                        </h3>
+
+                        <p>
+                            Frontend demo release
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEPLOYMENT -->
+
+                <div class="system-card">
+
+                    <div class="system-card-icon">☁</div>
+
+                    <div>
+
+                        <span>Deployment Environment</span>
+
+                        <h3 id="deploymentEnvironment">
+                            Local Preview
+                        </h3>
+
+                        <p>
+                            Cloud deployment pending
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>
+                © 2026 GreenGrid Energy.
+                Solar Operations & Reliability Portal.
+            </p>
+
+            <span>
+                Built for a sustainable future 
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT CONNECTION -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
