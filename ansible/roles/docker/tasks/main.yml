@@ -1,0 +1,24 @@
+---
+- name: Install Docker on Amazon Linux
+  ansible.builtin.dnf:
+    name: docker
+    state: present
+
+- name: Start and enable Docker service
+  ansible.builtin.systemd:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Add ec2-user to Docker group
+  ansible.builtin.user:
+    name: ec2-user
+    groups: docker
+    append: true
+
+- name: Verify Docker service
+  ansible.builtin.command:
+    cmd: systemctl is-active docker
+  register: docker_status
+  changed_when: false
+  failed_when: docker_status.stdout != "active"

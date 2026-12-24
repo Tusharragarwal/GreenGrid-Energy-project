@@ -1,0 +1,7 @@
+---
+- name: Configure GreenGrid EC2 Server
+  hosts: greengrid_servers
+  become: true
+
+  roles:
+    - docker
